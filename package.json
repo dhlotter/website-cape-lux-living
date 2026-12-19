@@ -51,9 +51,6 @@
   "overrides": {
     "lovable-tagger": {
       "vite": "$vite"
-    },
-    "sucrase": {
-      "glob": "14.0.2"
     }
   }
 }
