@@ -14,6 +14,11 @@ test('the build exists', () => {
   assert.ok(existsSync(path.join(out, 'index.html')), `${out}/index.html is missing, build first`)
 })
 
+test('the 404 page is a copy of the home page', () => {
+  assert.ok(existsSync(path.join(out, '404.html')), '404.html is missing, scripts/create-fallbacks.mjs did not run')
+  assert.equal(read('404.html'), read('index.html'))
+})
+
 test('the custom domain and the crawler files ship with the build', () => {
   assert.equal(read('CNAME').trim(), 'capeluxliving.co.za') // without it GitHub Pages drops the domain
   assert.ok(read('sitemap.xml').includes(`<loc>${SITE}</loc>`))

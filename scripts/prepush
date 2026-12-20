@@ -9,4 +9,5 @@ npm run lint
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 npx vite build --outDir "$out" --emptyOutDir
+node scripts/create-fallbacks.mjs "$out" # the postbuild step that ships; sync-docs only copies into docs/
 SITE_DIST="$out" npm test
