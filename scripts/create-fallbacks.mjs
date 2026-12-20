@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const distDir = path.resolve(__dirname, "../dist");
+// Optional build folder argument, so scripts/prepush can run this on its temp build.
+const distDir = path.resolve(process.argv[2] ?? path.join(__dirname, "../dist"));
 const source = path.join(distDir, "index.html");
 const fallbacks = ["404.html"];
 
@@ -13,7 +14,7 @@ async function main() {
     await access(source);
   } catch (error) {
     console.warn(
-      "[fallbacks] dist/index.html not found. Skipping fallback generation."
+      `[fallbacks] ${source} not found. Skipping fallback generation.`
     );
     return;
   }
