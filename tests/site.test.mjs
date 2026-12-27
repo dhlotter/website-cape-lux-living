@@ -34,6 +34,12 @@ test('the page has its title, description, canonical and share image', () => {
   assert.ok(og.startsWith(SITE) && existsSync(path.join(out, og.slice(SITE.length))), `share image ${og} is not in the build`)
 })
 
+test('the page ships both analytics tags', () => {
+  const html = read('index.html')
+  assert.ok(html.includes("gtag('config', 'G-8G6BCZ8D1M')"), 'the monthly report reads Google Analytics')
+  assert.match(html, /src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js" data-cf-beacon='\{"token": "[0-9a-f]{32}"\}'/)
+})
+
 test('every local script, style and image the page loads is in the build', () => {
   const html = read('index.html')
   const missing = [...html.matchAll(/(?:src|href)="(\/[^"/][^"]*)"/g)]
